@@ -1,0 +1,76 @@
+zona_horaria = "America/Santo_Domingo (UTC-4)"
+fecha_hora_calculo = "2026-11-26T19:05:35.901"
+mes_economico = "2026-10"
+version_modelo = "obs-1.0.0"
+nota = "Evento B = cronología de referencia NO OFICIAL (docs/metodologia_observatorio.md). Probabilidades recortadas a [0.01, 0.99]."
+estado = "preliminar"
+
+[evento_A]
+media_regimen_normal = 0.42142006094062007
+etiqueta = "Probabilidad estimada de régimen contractivo del IMAE; diagnóstico del último período; no equivale a riesgo de recesión a 12 meses"
+probabilidad_filtrada = 0.000876324030776028
+modelo = "MSIH(2)-AR(2) IMAE 3m/3m"
+media_regimen_contractivo = -0.6288488533831232
+
+[evento_B_no_oficial.constante]
+h0 = 0.034334763948497854
+h1 = 0.034482758620689655
+h6 = 0.03524229074889868
+h3 = 0.034782608695652174
+h12 = 0.03619909502262444
+
+[evento_B_no_oficial.markov]
+h0 = 0.01
+h1 = 0.01
+h6 = 0.021636554232365515
+h3 = 0.01331145382757593
+h12 = 0.030941427864472116
+
+[evento_B_no_oficial.regla_imae_binaria]
+h0 = 0.99
+h1 = 0.99
+h6 = 0.99
+h3 = 0.99
+h12 = 0.99
+
+[evento_B_no_oficial.logit_imae]
+h0 = 0.028834803407011236
+h1 = 0.03217427017301118
+h6 = 0.0319009947057724
+h3 = 0.03271679144256679
+h12 = 0.03294315703063268
+
+[evento_B_no_oficial.logit_multivariable_dummycovid]
+h0 = 0.01622091249801269
+h1 = 0.02291361883011705
+h6 = 0.03163028050573991
+h3 = 0.04119122565713266
+h12 = 0.03973107471261387
+
+[evento_B_no_oficial.combinacion_markov_logit]
+h0 = 0.017871220922672328
+h1 = 0.021632530628755284
+h6 = 0.022988717520289026
+h3 = 0.020439640109116537
+h12 = 0.03127686337723737
+
+[evento_B_no_oficial.regla_imae]
+h0 = 0.14285714285714285
+h1 = 0.14285714285714285
+h6 = 0.075
+h3 = 0.09523809523809523
+h12 = 0.075
+
+[evento_B_no_oficial.logit_multivariable]
+h0 = 0.025742441845344653
+h1 = 0.03326506125751057
+h6 = 0.024340880808212534
+h3 = 0.027567826390657146
+h12 = 0.03161229889000262
+
+[ultima_publicacion_incorporada]
+recaudacion = "2026-08-01"
+importaciones = "2026-03-01"
+credito = "2026-09-01"
+imae = "2026-10-01"
+empleo = "2026-09-01"

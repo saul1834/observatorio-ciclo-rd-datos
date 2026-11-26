@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observatorio del Ciclo Económico Dominicano</title>
+<meta name="description" content="Diagnóstico del ciclo económico dominicano con datos oficiales agregados. Señal de octubre de 2026.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://saul1834.github.io/observatorio-ciclo-rd-datos/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050a16;--bg2:#0b1220;--card:#0e1828;--line:#1c2a40;--tx:#c9d4e5;--mut:#7f8ea8;--cyan:#22d3ee;--gold:#f5b942;--ok:#3ddc97;--bad:#ff6b6b;--blue:#4fa3ff}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:radial-gradient(ellipse at top,#0a1a33 0%,#050a16 60%) fixed;color:var(--tx);font-family:"IBM Plex Sans",Inter,Segoe UI,sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 20px 48px}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand{letter-spacing:1.4px;color:var(--cyan);font-size:18px;font-weight:700;text-shadow:0 0 12px rgba(34,211,238,.45)}
+.sub{color:var(--mut);font-size:13px;margin-top:4px}
+.live{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ok)}
+.live .pulso{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:8px;box-shadow:0 0 8px var(--ok);animation:pl 1.6s infinite}
+@keyframes pl{0%,100%{opacity:1}50%{opacity:.25}}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 20px}
+nav.tabs button{background:var(--bg2);color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:8px 12px;cursor:pointer;font:inherit;font-size:13px}
+nav.tabs button.active{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 10px rgba(34,211,238,.2)}
+.panel{display:none}.panel.active{display:block}
+.hero{display:grid;grid-template-columns:220px 1fr;gap:22px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:20px 22px;margin-bottom:18px}
+.gauge{text-align:center}
+.gauge .pct{font-family:"IBM Plex Mono",monospace;font-size:52px;color:#fff;line-height:1;margin:8px 0}
+.gauge .lbl{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--mut)}
+.regimen{color:var(--ok);font-weight:600;margin-top:8px}
+.nota{font-size:13px;color:var(--mut);line-height:1.45}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.kpi{background:var(--bg2);border:1px solid var(--line);border-left:4px solid #556;padding:10px 12px;border-radius:4px}
+.kpi.verde{border-left-color:var(--ok)}.kpi.ambar{border-left-color:var(--gold)}.kpi.azul{border-left-color:var(--blue)}
+.kt{font-size:11px;text-transform:uppercase;color:var(--mut);letter-spacing:.8px}
+.kv{font-family:"IBM Plex Mono",monospace;font-size:24px;color:#fff;margin:4px 0}
+.kp{font-size:11px;color:#8da0bf}
+.src{font-size:11px;color:#6b7a93;margin-top:4px}
+.ficha{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 22px;margin-top:12px;font-size:13px}
+.ficha dt{color:var(--mut)}.ficha dd{margin:0 0 8px;color:#fff}
+figure{margin:18px 0;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px}
+figure img{width:100%;height:auto;display:block;border-radius:4px}
+figcaption{font-size:12px;color:var(--mut);margin-top:8px}
+h1,h2,h3{color:var(--cyan);font-weight:650}h2{margin-top:1.4em}h3{color:var(--gold)}
+.tabla-wrap{overflow-x:auto}
+.tabla{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+.tabla th{text-align:left;color:var(--gold);border-bottom:1px solid var(--line);padding:6px 8px}
+.tabla td{border-bottom:1px solid #131e30;padding:6px 8px}
+code{font-family:"IBM Plex Mono",monospace;font-size:12px;background:#0a1424;padding:1px 4px;border-radius:3px;color:#d6e4f7}
+ul{padding-left:1.2em}li{margin:4px 0}
+.aviso{background:#3a2a05;color:var(--gold);padding:10px 12px;border-radius:4px;font-size:13px;margin:12px 0}
+.sep{font-size:12px;color:var(--mut);margin:10px 0 16px}
+footer{margin-top:28px;font-size:12px;color:#6b7a93;border-top:1px solid var(--line);padding-top:12px;line-height:1.5}
+.credito{color:var(--gold);margin-bottom:6px}
+.descargas a{display:block;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:8px 0;color:var(--tx)}
+.descargas a:hover{border-color:var(--cyan)}
+.hash{font-family:"IBM Plex Mono",monospace;font-size:11px;word-break:break-all;color:#9db0c9}
+@media(max-width:900px){.kpis,.hero,.ficha{grid-template-columns:1fr}header.top{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <div class="brand">OBSERVATORIO DEL CICLO ECONÓMICO DOMINICANO</div>
+    <div class="sub">Diagnóstico, alerta y evaluación de la actividad económica · datos abiertos, resultados auditables</div>
+  </div>
+  <div class="live"><span class="pulso"></span>Sitio estático · señal de octubre de 2026 · actualizado el 26-nov-2026 (hora RD)</div>
+</header>
+
+<nav class="tabs" aria-label="Secciones">
+  <button type="button" class="active" data-tab="diagnostico">1 · Diagnóstico</button>
+  <button type="button" data-tab="pronostico">2 · Pronóstico</button>
+  <button type="button" data-tab="evidencia">3 · Evidencia</button>
+  <button type="button" data-tab="auditoria">4 · Auditoría</button>
+  <button type="button" data-tab="metodologia">Metodología</button>
+  <button type="button" data-tab="calendario">Calendario de rezagos</button>
+  <button type="button" data-tab="descargas">Descargas</button>
+  <button type="button" data-tab="acerca">Acerca de</button>
+</nav>
+
+<section id="diagnostico" class="panel active">
+  <div class="hero">
+    <div class="gauge">
+      <div class="lbl">Evento A</div>
+      <div class="pct">0,09%</div>
+      <div class="regimen">Régimen de expansión</div>
+    </div>
+    <div>
+      <p><strong>Probabilidad estimada de régimen contractivo del IMAE.</strong> Diagnóstico del último período observado; no equivale a riesgo de recesión a doce meses.</p>
+      <p class="nota">Mes económico 10/2026 · crecimiento 3m/3m del IMAE desestacionalizado -0,14 % · modelo MSIH(2)-AR(2) IMAE 3m/3m.</p>
+      <p class="nota">Hecho: el IMAE de octubre de 2026 creció 5,44 % interanual (BCRD). Interpretación del modelo: la probabilidad filtrada de régimen contractivo publicada en la ficha es 0,09 % (0,0876 % sin redondear). El 3m/3m es levemente negativo (-0,14 %), pero el régimen contractivo del modelo está calibrado sobre todo a episodios de crisis, no a desaceleraciones moderadas.</p>
+    </div>
+  </div>
+
+  <dl class="ficha">
+    <dt>Mes económico de la señal</dt><dd>10/2026</dd>
+    <dt>Fecha de cálculo</dt><dd>26 de noviembre de 2026, 19:05 (hora RD, UTC−4)</dd>
+    <dt>Última publicación incorporada</dt><dd>IMAE del BCRD, dato de octubre de 2026 (incorporado en el ETL del 26-nov-2026, hora RD)</dd>
+    <dt>Versión del modelo</dt><dd>obs-1.0.0 · estado preliminar</dd>
+    <dt>Huella SHA-256 de la ficha</dt><dd class="hash">afdc94cffb299fc211caf78d6b67cf9c6d80fee0ae8f774fe249acce0263fabc</dd>
+    <dt>Ficha append-only</dt><dd><a href="data/2026-10__2026-11-26T190535.md">Markdown</a> · <a href="data/2026-10__2026-11-26T190535.toml">TOML</a></dd>
+  </dl>
+
+  <h2>Indicadores observados</h2>
+  <p class="sep">Cifras tomadas de la base pública agregada (ETL del 26-nov-2026). Cada una lleva fuente y fecha del último dato. No son pronósticos.</p>
+  <div class="kpis">
+    <div class="kpi verde">
+      <div class="kt">IMAE (var. % interanual)</div>
+      <div class="kv">5,44%</div>
+      <div class="kp">Octubre de 2026</div>
+      <div class="src">Fuente: BCRD · serie imae_var_interanual · descargado 26-nov-2026</div>
+    </div>
+    <div class="kpi azul">
+      <div class="kt">Remesas (US$ millones)</div>
+      <div class="kv">1.108,6</div>
+      <div class="kp">Octubre de 2026 · var. interanual 14,8 %</div>
+      <div class="src">Fuente: BCRD · serie remesas_usd_mill · descargado 26-nov-2026</div>
+    </div>
+    <div class="kpi ambar">
+      <div class="kt">Inflación interanual</div>
+      <div class="kv">5,14%</div>
+      <div class="kp">Octubre de 2026 · meta 4 % ± 1</div>
+      <div class="src">Fuente: BCRD · IPC base 2019-2020 · descargado 26-nov-2026</div>
+    </div>
+    <div class="kpi azul">
+      <div class="kt">Tasa de política monetaria</div>
+      <div class="kv">5,50%</div>
+      <div class="kp">Noviembre de 2026</div>
+      <div class="src">Fuente: BCRD · serie tpm · descargado 26-nov-2026</div>
+    </div>
+    <div class="kpi verde">
+      <div class="kt">USD/DOP (venta, ref. spot)</div>
+      <div class="kv">60,5286</div>
+      <div class="kp">24 de noviembre de 2026 · 30d: -0,34 %</div>
+      <div class="src">Fuente: BCRD · serie tc_usd_dop_venta · descargado 26-nov-2026</div>
+    </div>
+    <div class="kpi azul">
+      <div class="kt">Reservas brutas (US$ millones)</div>
+      <div class="kv">15.047</div>
+      <div class="kp">Octubre de 2026 · netas: 15.039</div>
+      <div class="src">Fuente: BCRD · reservas internacionales · descargado 26-nov-2026</div>
+    </div>
+    <div class="kpi verde">
+      <div class="kt">Turistas no residentes</div>
+      <div class="kv">627.015</div>
+      <div class="kp">Octubre de 2026</div>
+      <div class="src">Fuente: BCRD · llegadas totales · descargado 26-nov-2026</div>
+    </div>
+    <div class="kpi ambar">
+      <div class="kt">Crecimiento IMAE 3m/3m (SA)</div>
+      <div class="kv">-0,14%</div>
+      <div class="kp">Octubre de 2026 · insumo del modelo</div>
+      <div class="src">Fuente: cálculo del modelo a partir del IMAE SA del BCRD · 26-nov-2026</div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="assets/probabilidad_filtrada.png" alt="Trayectoria de la probabilidad filtrada de régimen contractivo del IMAE, 2007-2026">
+    <figcaption>Línea: probabilidad filtrada (usa solo datos hasta cada mes, con parámetros estimados en la muestra completa). Franja roja: único episodio de la cronología de referencia B, no oficial (nov-2019 a may-2020). Fuente: BCRD (IMAE) y modelo del Observatorio, cálculo del 26-nov-2026.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/imae_interanual.png" alt="IMAE variación interanual desde 2018">
+    <figcaption>IMAE, variación porcentual interanual. Último dato: 5,44 % en octubre de 2026. Fuente: BCRD, imae_2018.xlsx, descargado el 26-nov-2026.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/imae_3m3m.png" alt="Crecimiento 3 meses contra 3 meses del IMAE desestacionalizado">
+    <figcaption>Crecimiento 3m/3m del IMAE desestacionalizado, insumo del modelo Markov. Último valor: -0,14 % en octubre de 2026. Fuente: cálculo propio a partir del IMAE SA del BCRD, 26-nov-2026.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/remesas.png" alt="Remesas mensuales en millones de dólares">
+    <figcaption>Remesas recibidas, US$ millones. Último dato: 1.108,6 millones en octubre de 2026 (var. interanual 14,8 %). Fuente: BCRD, Remesas_6.xlsx, descargado el 26-nov-2026.</figcaption>
+  </figure>
+</section>
+
+<section id="pronostico" class="panel">
+  <h2>Pronóstico — Evento B (cronología no oficial)</h2>
+  <p>Probabilidad de estar en contracción según la cronología de referencia B, que es independiente del modelo Markov y no es una clasificación oficial. Horizontes en meses. Cifras de la ficha del 26-nov-2026, 19:05 hora RD.</p>
+  <div class="tabla-wrap">
+    <table class="tabla">
+      <thead><tr><th>Modelo</th><th>h = 0</th><th>h = 1</th><th>h = 3</th><th>h = 6</th><th>h = 12</th></tr></thead>
+      <tbody>
+        <tr><td>Markov</td><td>1,0 %</td><td>1,0 %</td><td>1,3 %</td><td>2,2 %</td><td>3,1 %</td></tr><tr><td>Constante</td><td>3,4 %</td><td>3,4 %</td><td>3,5 %</td><td>3,5 %</td><td>3,6 %</td></tr><tr><td>Regla IMAE</td><td>14,3 %</td><td>14,3 %</td><td>9,5 %</td><td>7,5 %</td><td>7,5 %</td></tr><tr><td>Regla IMAE binaria</td><td>99,0 %</td><td>99,0 %</td><td>99,0 %</td><td>99,0 %</td><td>99,0 %</td></tr><tr><td>Logit IMAE</td><td>2,9 %</td><td>3,2 %</td><td>3,3 %</td><td>3,2 %</td><td>3,3 %</td></tr><tr><td>Logit multivariable</td><td>2,6 %</td><td>3,3 %</td><td>2,8 %</td><td>2,4 %</td><td>3,2 %</td></tr><tr><td>Logit multivariable + dummy COVID</td><td>1,6 %</td><td>2,3 %</td><td>4,1 %</td><td>3,2 %</td><td>4,0 %</td></tr><tr><td>Combinación Markov + logit</td><td>1,8 %</td><td>2,2 %</td><td>2,0 %</td><td>2,3 %</td><td>3,1 %</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="nota">Las probabilidades de la ficha están recortadas al intervalo [0,01, 0,99]. La regla IMAE binaria queda en el techo de ese recorte cuando la regla 3m/3m &lt; 0 se activa; no debe leerse como una probabilidad calibrada del 99 %.</p>
+  <figure>
+    <img src="assets/cronologia_B.png" alt="Cronología de referencia B, no oficial">
+    <figcaption>Cronología de referencia B (no oficial). Un único episodio en la muestra usada: noviembre de 2019 a mayo de 2020. Figura regenerada el 26-nov-2026.</figcaption>
+  </figure>
+</section>
+
+<section id="evidencia" class="panel">
+  <h2>Evidencia</h2>
+  <p>La evaluación de los modelos se hace contra la cronología B, no contra las propias etiquetas del Markov. En el período 2011-2026 hay un solo episodio independiente (2019-11 a 2020-05), y la mitad de sus meses coinciden con la pandemia. Por eso las métricas de discriminación no son concluyentes.</p>
+  <figure>
+    <img src="assets/calibracion_por_horizonte.png" alt="Calibración por horizonte de los modelos de probabilidad">
+    <figcaption>Calibración por horizonte. Figura regenerada el 26-nov-2026 a partir de <code>run_comparadores.jl</code>.</figcaption>
+  </figure>
+  <p>Documentos: <a href="descargas/observatorio_nota_ejecutiva.pdf">nota ejecutiva (PDF)</a>, <a href="data/ms_recesion_probabilidades.csv">serie de probabilidades Markov (CSV)</a>, <a href="docs/CHANGELOG.md">registro de cambios</a>.</p>
+</section>
+
+<section id="auditoria" class="panel">
+  <h2>Auditoría</h2>
+  <div class="aviso">Las señales publicadas no se sobrescriben en silencio. Cada cálculo queda archivado (append-only) con fecha y hora de Santo Domingo.</div>
+  <h3>Señal vigente (octubre de 2026)</h3>
+  <h1>Ficha de señal — mes económico 2026-10</h1>
+<ul>
+<li>Calculada: 2026-11-26 19:05 (hora RD, UTC-4)</li>
+<li>Versión del modelo: obs-1.0.0</li>
+<li>Estado: preliminar</li>
+<li>Última publicación incorporada (mes de referencia): credito 2026-09; empleo 2026-09; imae 2026-10; importaciones 2026-03; recaudacion 2026-08</li>
+</ul>
+<h2>Evento A</h2>
+<p><strong>Probabilidad estimada de régimen contractivo del IMAE; diagnóstico del último período; no equivale a riesgo de recesión a 12 meses:</strong> 0.1%</p>
+<h2>Evento B (cronología no oficial), probabilidad por horizonte (meses)</h2>
+<div class="tabla-wrap"><table class="tabla">
+<thead><tr><th>modelo</th><th>h=0</th><th>h=1</th><th>h=3</th><th>h=6</th><th>h=12</th></tr></thead>
+<tbody>
+<tr><td>markov</td><td>1.0%</td><td>1.0%</td><td>1.3%</td><td>2.2%</td><td>3.1%</td></tr>
+<tr><td>constante</td><td>3.4%</td><td>3.4%</td><td>3.5%</td><td>3.5%</td><td>3.6%</td></tr>
+<tr><td>regla_imae</td><td>14.3%</td><td>14.3%</td><td>9.5%</td><td>7.5%</td><td>7.5%</td></tr>
+<tr><td>regla_imae_binaria</td><td>99.0%</td><td>99.0%</td><td>99.0%</td><td>99.0%</td><td>99.0%</td></tr>
+<tr><td>logit_imae</td><td>2.9%</td><td>3.2%</td><td>3.3%</td><td>3.2%</td><td>3.3%</td></tr>
+<tr><td>logit_multivariable</td><td>2.6%</td><td>3.3%</td><td>2.8%</td><td>2.4%</td><td>3.2%</td></tr>
+<tr><td>logit_multivariable_dummycovid</td><td>1.6%</td><td>2.3%</td><td>4.1%</td><td>3.2%</td><td>4.0%</td></tr>
+<tr><td>combinacion_markov_logit</td><td>1.8%</td><td>2.2%</td><td>2.0%</td><td>2.3%</td><td>3.1%</td></tr>
+</tbody></table></div>
+  <h3>Dos redondeos de la probabilidad (no son dos modelos distintos)</h3>
+  <p>La ficha oficial (CHANGELOG y TOML) publica <strong>0,09 %</strong>, que es <code>probabilidad_filtrada</code> = 0.000876324031 × 100, redondeada a dos decimales. El archivo de resultados Markov usado antes por el sitio en Railway muestra <strong>0,08 %</strong> (<code>prob_recesion_filtrada</code> = 0.000830538400). La diferencia es de redondeo y de la serie de salida del modelo, no de un dato nuevo. Este sitio toma como cifra publicada la de la ficha: 0,09 %.</p>
+  <p>Huella SHA-256 de la ficha TOML:</p>
+  <p class="hash">afdc94cffb299fc211caf78d6b67cf9c6d80fee0ae8f774fe249acce0263fabc</p>
+  <p>Huella SHA-256 de la base pública <code>escudo.duckdb</code> del release <code>datos-diarios</code> (ETL 26-nov-2026):</p>
+  <p class="hash">1f854c034498505705941aba697614e9fdf89f4d763086edf413484dd9501787</p>
+  <p>Edición de vintages: <code>data/vintages/2026-11-26_190557</code>. Base pública: 1061 series agregadas, sin series por entidad financiera.</p>
+  <h1>CHANGELOG de señales (append-only; nunca se edita una entrada previa)</h1>
+<ul>
+<li>2026-10-25 16:37 RD | mes 2026-08 | preliminar | obs-1.0.0 | Evento A = 0.2% | B h=0 Markov 1.0%, logit multiv. NaN%, h=12 Markov 4.3% | <code>senales/2026-08__2026-10-25T163756.toml</code></li>
+<li>2026-10-25 16:45 RD | mes 2026-08 | revisado (versión 2) | obs-1.0.0 | Evento A = 0.2% | B h=0 Markov 1.0%, logit multiv. 2.3%, h=12 Markov 4.3% | <code>senales/2026-08__2026-10-25T164502.toml</code></li>
+<li>2026-10-25 16:50 RD | nota de auditoría: la versión 1 (16:37) tenía el logit multivariable en NaN porque las importaciones llegan con 2 meses de rezago; se corrigió con relleno de cola (máx. 6 meses) y se emitió la versión 2. No se modificó ninguna entrada previa.</li>
+<li>2026-11-16 10:37 RD | mes 2026-09 | preliminar | obs-1.0.0 | Evento A = 0.2% | B h=0 Markov 1.0%, logit multiv. 2.2%, h=12 Markov 4.4% | <code>senales/2026-09__2026-11-16T103723.toml</code></li>
+<li>2026-11-26 19:05 RD | mes 2026-10 | preliminar | obs-1.0.0 | Evento A = 0.1% | B h=0 Markov 1.0%, logit multiv. 2.6%, h=12 Markov 3.1% | <code>senales/2026-10__2026-11-26T190535.toml</code></li>
+</ul>
+  <h1>Registro de cambios — Observatorio del Ciclo Económico Dominicano</h1>
+<p>Las señales publicadas no se sobrescriben en silencio. Cada entrada indica qué cambió y por qué</p>
+<p>(nuevos datos, revisión de series, nueva especificación o corrección de errores).</p>
+<h2>2026.10 — 25-oct-2026 (lanzamiento público: 26-oct-2026)</h2>
+<ul>
+<li><strong>Nueva estructura</strong>: el monitor &quot;El Escudo Financiero RD2&quot; pasa a ser el <em>Observatorio del Ciclo Económico Dominicano</em>,</li>
+</ul>
+<p>  con cuatro módulos: Diagnóstico, Pronóstico, Evidencia y Auditoría, más Fuentes abiertas, Reproducir y Descargas.</p>
+<ul>
+<li><strong>Evento definido</strong> (camino A): régimen contractivo del IMAE (Markov-switching de Hamilton, 2 estados, IMAE 3m/3m anualizado).</li>
+</ul>
+<p>  Etiqueta: &quot;Probabilidad estimada de régimen contractivo del IMAE. Diagnóstico del último período observado; no equivale a riesgo de recesión a doce meses&quot;.</p>
+<ul>
+<li><strong>Cronología de referencia independiente</strong> (no oficial) para evaluar el indicador sin usar sus propias etiquetas.</li>
+<li><strong>Retirado de la vista pública</strong> (dependía de parámetros de ejemplo o de choques supuestos): prueba de estrés Monte Carlo y frontera de solvencia,</li>
+</ul>
+<p>  stress test por escenarios, comparación de generadores, escenarios geopolíticos → banca, respuestas DSGE y modelo distributivo TANK con</p>
+<p>  controles de choque, escenarios climáticos de intensidad supuesta, índice IEF con insumos mixtos y lecturas por escuela de pensamiento.</p>
+<ul>
+<li><strong>Fuentes abiertas</strong>: página dedicada con institución, URL, número de series, último dato, última descarga y huella MD5 del contenido;</li>
+</ul>
+<p>  insignia de fuente con enlace en cada tarjeta y gráfico.</p>
+<ul>
+<li><strong>Datos públicos solo agregados</strong>: la solvencia del sistema se publica desde <code>data/agregados/solvencia_sistema.csv</code>; ninguna serie por entidad.</li>
+<li>Archivo de publicaciones con fecha (vintages) desde el 25-oct-2026: la validación previa a esa fecha es en <em>seudotiempo real</em>.</li>
+</ul>
+<h2>2026.11 — 16-nov-2026 (actualización de datos y señal)</h2>
+<ul>
+<li><strong>Datos oficiales re-descargados</strong> (ETL 16-nov-2026, 10:26 hora RD, archivos xlsx/xls del CDN del BCRD y demás fuentes):</li>
+</ul>
+<p>  IMAE hasta sep-2026 (var. interanual sep-2026: 5.61 %; ago-2026: 3.81 %), IPC hasta oct-2026 (inflación interanual 5.14 %),</p>
+<p>  TPM 5.50 % (nov-2026), reservas brutas hasta oct-2026, tipo de cambio hasta 13-nov-2026, crédito privado (archivo armonizado; el modelo usa hasta sep-2026).</p>
+<ul>
+<li><strong>Sin cambios por falta de publicación nueva</strong>: remesas y llegadas de turistas (último dato sep-2026), recaudación DGII (sep-2026), DIGEPRES (ago-2026),</li>
+</ul>
+<p>  cotizantes SIPEN (sep-2026), ENCFT ocupados (trimestre abr-jun 2026), importaciones (mar-2026).</p>
+<ul>
+<li><strong>Señal re-estimada, mes económico 2026-09</strong>: probabilidad filtrada de régimen contractivo del IMAE (MSIH(2)-AR(2), 3m/3m) = 0.17 %</li>
+</ul>
+<p>  (crecimiento 3m/3m del IMAE desestacionalizado 0.39 %). Ficha append-only <code>src/observatorio/senales/2026-09__2026-11-16T103723.toml</code>; edición de vintages <code>data/vintages/2026-11-16_103748</code>.</p>
+<ul>
+<li><strong>Encabezado de Auditoría</strong>: la &quot;señal vigente&quot; ya no está escrita a mano; se lee del último cálculo y de la última ficha.</li>
+<li><strong>Base pública incluida en la imagen</strong> regenerada con el filtro de agregados (<code>scripts/filtrar_snapshot_publico.py</code>): 1,061 series, sin series por entidad financiera.</li>
+<li>Pendiente: <code>run_especificacion.jl</code> no corre en el paquete público (falta <code>data/raw/precios/ipc_bcrd_largo.csv</code>); se mantienen sus resultados del 25-oct.</li>
+</ul>
+<h2>Actualización automática — 2026-11-26</h2>
+<ul>
+<li>Datos nuevos (series: último mes): imae_indice:2026-09-01-&gt;2026-10-01 imae_sa:2026-09-01-&gt;2026-10-01 remesas_usd_mill:2026-09-01-&gt;2026-10-01.</li>
+<li>Señal re-estimada: mes 2026-10 | P(contractivo) ficha 0.09% | sitio 0.08% (IMAE 3m/3m -0.14%, 2026-10). Ficha append-only en <code>src/observatorio/senales/</code>.</li>
+</ul>
+</section>
+
+<section id="metodologia" class="panel">
+  <h1>Metodología — Observatorio del Ciclo Económico Dominicano</h1>
+<p>Versión del modelo <code>obs-1.0.0</code>, del 25-oct-2026. Todo se calcula en Julia desde DuckDB (tabla <code>observaciones</code>) y se regenera con <code>regenerar_todo.jl</code>. Lo que no se calculó figura como <strong>Por calcular</strong>.</p>
+<h2>1. Módulos</h2>
+<div class="tabla-wrap"><table class="tabla">
+<thead><tr><th>Módulo</th><th>Contenido</th><th>Scripts</th></tr></thead>
+<tbody>
+<tr><td>Diagnóstico</td><td>Evento A (régimen del IMAE) y estado de la cronología B</td><td><code>publicar_senal.jl</code>, <code>src/modelos.jl</code></td></tr>
+<tr><td>Pronóstico</td><td>Probabilidad de B a h = 1, 3, 6 y 12 meses</td><td><code>run_seudotiempo_real.jl</code></td></tr>
+<tr><td>Evidencia</td><td>Comparadores, métricas y tiempo real con vintages</td><td><code>run_comparadores.jl</code>, <code>run_tiempo_real_vintages.jl</code></td></tr>
+<tr><td>Auditoría</td><td>Pruebas de especificación, fichas, CHANGELOG y vintages</td><td><code>src/Especificacion.jl</code>, <code>run_especificacion.jl</code>, <code>data/vintages/</code></td></tr>
+</tbody></table></div>
+<h2>2. Eventos</h2>
+<p><strong>Evento A.</strong> <em>&quot;Probabilidad estimada de régimen contractivo del IMAE; diagnóstico del último período; no equivale a riesgo de recesión a 12 meses.&quot;</em></p>
+<ul>
+<li>Modelo: MSIH(2)-AR(2) de Hamilton (1989) sobre el crecimiento 3m/3m del IMAE desestacionalizado (log×100).</li>
+<li>Se usa la probabilidad filtrada (no suavizada) del régimen de menor media en el último mes.</li>
+<li>Ese régimen recoge sobre todo episodios de crisis (2008, 2020) y no desaceleraciones moderadas.</li>
+</ul>
+<p><strong>Evento B: cronología de referencia NO OFICIAL.</strong> Es independiente del Markov, que nunca se evalúa contra sus propias etiquetas.</p>
+<p>1. <strong>Dimensiones:</strong></p>
+<p>   - IMAE (SA);</p>
+<p>   - empleo formal: cotizantes SIPEN, como proxy (DuckDB no tiene serie TSS de puestos);</p>
+<p>   - crédito privado real;</p>
+<p>   - importaciones (USD);</p>
+<p>   - recaudación real DGA+DGII+Tesorería.</p>
+<p>   - Las series no ajustadas se desestacionalizan con el método de razón a media móvil 2×12; el crédito y la recaudación se deflactan por el IPC.</p>
+<p>2. <strong>Puntos de giro por dimensión</strong> (Bry-Boschan 1971 / Harding-Pagan 2002, versión mensual):</p>
+<p>   - suavizado MM(3) y extremos locales en ±5 meses;</p>
+<p>   - alternancia estricta, conservando el extremo más pronunciado;</p>
+<p>   - censura de 6 meses en los extremos;</p>
+<p>   - fase mínima de 6 meses, salvo caídas de 5 o más log-pts;</p>
+<p>   - ciclo mínimo de 15 meses;</p>
+<p>   - amplitud de fase de al menos 1 log-pt (con signo).</p>
+<p>3. <strong>Agregación:</strong></p>
+<p>   - índice de difusión D_t = proporción de dimensiones disponibles en contracción;</p>
+<p>   - B_t = 1 si (D_t ≥ 0,5 y el IMAE está en contracción) o D_t ≥ 0,6, con al menos 3 dimensiones disponibles;</p>
+<p>   - se unen huecos de 2 meses o menos y se eliminan episodios de menos de 3 meses.</p>
+<p>4. <strong>Resultado</strong> (<code>resultados/cronologia_B_*.csv</code>, <code>figuras/cronologia_B.png</code>):</p>
+<p>   - un único episodio, 2019-11 a 2020-05;</p>
+<p>   - 2008-09 no califica, porque solo el IMAE se contrajo entre las dimensiones disponibles (importaciones desde 2010 y recaudación desde 2009 no cubren el período);</p>
+<p>   - B está definido hasta 2026-02 por la censura.</p>
+<p><strong>Episodios independientes en el período de evaluación (2011-2026): 1.</strong> Toda métrica de discriminación descansa en ese único episodio, y la mitad de sus meses son COVID.</p>
+<h2>3. Simulador &quot;¿qué habrías dicho entonces?&quot; (seudotiempo real)</h2>
+<ul>
+<li><strong>Origen móvil:</strong> cortes mensuales de 2011-01 a 2026-09.</li>
+<li><strong>En cada corte:</strong></li>
+</ul>
+<p>  1. cada serie se trunca según la tabla de rezagos;</p>
+<p>  2. se recalculan la desestacionalización, la cronología (etiquetas de entrenamiento con la información del corte) y todos los modelos;</p>
+<p>  3. se guardan por separado el diagnóstico (h=0: estado del último mes del IMAE) y el pronóstico (h = 1, 3, 6, 12).</p>
+<ul>
+<li><strong>Es seudotiempo real:</strong> se usan datos actuales, ya revisados, porque no existen vintages de todas las series.</li>
+<li><strong>Rezagos de publicación</strong> (meses desde el fin del mes de referencia; son SUPUESTOS del calendario habitual y conviene verificarlos):</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla">
+<thead><tr><th>Serie</th><th>Rezago (meses)</th></tr></thead>
+<tbody>
+<tr><td>IMAE</td><td>1</td></tr>
+<tr><td>Cotizantes</td><td>2</td></tr>
+<tr><td>Crédito</td><td>1</td></tr>
+<tr><td>Importaciones</td><td>2</td></tr>
+<tr><td>Recaudación</td><td>1</td></tr>
+<tr><td>IPC</td><td>1</td></tr>
+<tr><td>TPM</td><td>0</td></tr>
+</tbody></table></div>
+<ul>
+<li>En la cola, un predictor con más rezago se rellena con su último valor publicado (máximo 6 meses).</li>
+<li><strong>Tiempo real histórico parcial:</strong> se usan las 11 ediciones del IMAE SA de la tabla <code>vintages</code> (Wayback, 2021-08 a 2026-09); ver <code>run_tiempo_real_vintages.jl</code>. Límites:</li>
+</ul>
+<p>  - solo el IMAE tiene vintages;</p>
+<p>  - las fechas son irregulares;</p>
+<p>  - hay cambio de base en 2025;</p>
+<p>  - no hay ningún episodio de B en 2021-2026, así que mide revisiones y estabilidad de la señal, no aciertos.</p>
+<ul>
+<li><strong>Hacia adelante:</strong> <code>data/vintages/archivar_vintage.jl</code> guarda un snapshot fechado con hash SHA-256 en cada publicación (append-only).</li>
+</ul>
+<h2>4. Comparadores (mismo evento B, horizonte y período)</h2>
+<p><strong>Modelos:</strong></p>
+<ul>
+<li>constante: frecuencia histórica con Laplace;</li>
+<li>regla IMAE: 3m/3m &lt; 0, en dos versiones:</li>
+</ul>
+<p>  - calibrada: frecuencia de B condicional a la regla;</p>
+<p>  - binaria;</p>
+<ul>
+<li>logit con ridge (λ = 1), en tres versiones: solo IMAE; multivariable con las 5 dimensiones; multivariable con dummy COVID;</li>
+<li>Markov;</li>
+<li>combinación: promedio de Markov y logit multivariable.</li>
+<li>Las probabilidades se recortan a [0,01, 0,99].</li>
+</ul>
+<p><strong>Métricas:</strong></p>
+<ul>
+<li>Brier con descomposición de Murphy (10 intervalos), log score y AUROC;</li>
+<li>episodios omitidos;</li>
+<li>falsas alarmas: rachas de alerta (p ≥ 0,5) sin intersección con B, con tolerancia de ±3 meses;</li>
+<li>retraso: fecha de emisión de la primera alerta menos el inicio del episodio;</li>
+<li>duración media de las alertas;</li>
+<li>Diebold-Mariano sobre la pérdida de Brier frente a la constante (HAC, corrección HLN);</li>
+<li>curva de calibración (<code>figuras/calibracion_por_horizonte.png</code>);</li>
+<li>sensibilidad COVID: incluye; excluye objetivos 2020-03 a 2021-06; dummy en el logit.</li>
+<li>Resultados en <code>resultados/comparadores_metricas.csv</code>.</li>
+</ul>
+<h2>5. Framework de especificación (<code>src/Especificacion.jl</code>)</h2>
+<p><strong>Raíz unitaria y estacionariedad:</strong></p>
+<ul>
+<li>ADF con AIC o BIC (críticos de MacKinnon 2010);</li>
+<li>KPSS (críticos de 1992);</li>
+<li>PP Z_t;</li>
+<li>Zivot-Andrews, modelos A y C.</li>
+</ul>
+<p><strong>Cointegración:</strong></p>
+<ul>
+<li>Engle-Granger (MacKinnon, N variables);</li>
+<li>traza de Johansen (Osterwald-Lenum).</li>
+</ul>
+<p><strong>Variables instrumentales:</strong></p>
+<ul>
+<li>2SLS con F de primera etapa, Cragg-Donald contra Stock-Yogo (10% de tamaño máximo), Sargan y DWH;</li>
+<li>GMM en dos etapas con J de Hansen.</li>
+</ul>
+<p><strong>Diagnóstico de residuos y estabilidad:</strong></p>
+<ul>
+<li>Ljung-Box, Breusch-Godfrey, Breusch-Pagan, White, Jarque-Bera, RESET;</li>
+<li>CUSUM (Brown-Durbin-Evans) y Chow.</li>
+</ul>
+<p>Para cada modelo, <code>reporte()</code> genera un markdown y un CSV en <code>especificacion/</code>.</p>
+<h2>6. Publicación y auditoría</h2>
+<ul>
+<li><strong>Ficha</strong> (<code>senales/&lt;mes&gt;__&lt;timestamp&gt;.toml/.md</code>):</li>
+</ul>
+<p>  - mes económico;</p>
+<p>  - fecha y hora de cálculo (RD);</p>
+<p>  - último mes incorporado de cada serie;</p>
+<p>  - versión del modelo;</p>
+<p>  - estado: preliminar es la primera señal del mes, revisado (versión n) las siguientes.</p>
+<ul>
+<li><strong>CHANGELOG.md:</strong> solo agrega líneas; no se sobrescribe ninguna señal.</li>
+</ul>
+<h2>7. Limitaciones</h2>
+<ul>
+<li>Hay un solo episodio de B, así que las métricas no permiten conclusiones estadísticas robustas.</li>
+<li>Es seudotiempo real, sin vintages de todas las series.</li>
+<li>Los rezagos de publicación son supuestos.</li>
+<li><strong>Por calcular:</strong></li>
+</ul>
+<p>  - ENCFT trimestral (2014+) no entra en la agregación;</p>
+<p>  - cronología trimestral alternativa;</p>
+<p>  - DM entre pares de modelos que no sean la constante;</p>
+<p>  - intervalos bootstrap de las métricas.</p>
+  <p><a href="descargas/observatorio_metodologia.pdf">Metodología en PDF</a> · <a href="docs/metodologia_observatorio.md">Markdown</a></p>
+</section>
+
+<section id="calendario" class="panel">
+  <h1>Calendario y rezagos típicos de publicación</h1>
+<p>Fecha de elaboración: 2026-10-25. Rezago = días entre el <strong>fin del mes de referencia</strong> y la</p>
+<p>publicación. Ninguna de estas fuentes publica un calendario oficial de difusión de</p>
+<p>estadísticas (el único calendario BCRD hallado es el de reuniones de política monetaria,</p>
+<p><code>Calendario_reuniones_PM-2026.pdf</code>); por eso los rezagos son <strong>observados</strong>, no oficiales.</p>
+<p>Evidencia usada:</p>
+<ul>
+<li><strong>CDN BCRD <code>Last-Modified</code></strong> (consultado 2026-10-25): fecha real de la última edición del archivo.</li>
+<li><strong>Wayback Machine</strong> (<code>data/vintages/historico_imae/manifest.csv</code>): la fecha del snapshot es una</li>
+</ul>
+<p>  <strong>cota superior</strong> de la fecha de publicación (el archivo pudo publicarse antes).</p>
+<ul>
+<li><strong>Notas de prensa</strong> oficiales o de medios con fecha.</li>
+<li><strong>DuckDB</strong>: último <code>fecha</code> en <code>observaciones</code> vs <code>fecha_descarga</code> (2026-10-25 12:40, hora RD).</li>
+</ul>
+<div class="tabla-wrap"><table class="tabla">
+<thead><tr><th>Serie</th><th>Frecuencia</th><th>Último dato en DuckDB (descarga 2026-10-25)</th><th>Evidencia de publicación</th><th>Rezago típico</th><th>Confianza</th></tr></thead>
+<tbody>
+<tr><td>IMAE (<code>imae_*</code>)</td><td>Mensual</td><td>2026-08</td><td>Ago-2026 publicado 28-sep-2026 (nota BCRD 6671, replicada por SECMCA; <code>Last-Modified</code> 28-sep-2026 20:26 GMT). Snapshots Wayback: jun-2021 visto 13-ago-2021; jul-2021 → 10-sep-2021; ago-2021 → 3-oct-2021; ago-2025 → 3-oct-2025</td><td><strong>~28–35 días</strong> (fin de mes siguiente / inicio del subsiguiente)</td><td>Alta para 2026; snapshots = cota superior</td></tr>
+<tr><td>IPC (<code>ipc_*</code>)</td><td>Mensual</td><td>2026-09</td><td>Ago-2026 anunciado 10-sep-2026 (nota BCRD 6653); <code>Last-Modified</code> del xls = 13-oct-2026 17:34 GMT (dato de sep)</td><td><strong>~10–13 días</strong></td><td>Alta</td></tr>
+<tr><td>Crédito privado (<code>credito_privado_*</code>)</td><td>Mensual + corte parcial</td><td>2026-10 (<strong>dato parcial</strong>: columna '19-oct-26*')</td><td><code>Last-Modified</code> 23-oct-2026 15:00 GMT; portada BCRD muestra var. a sep-2026</td><td>Mes cerrado: <strong>~2–3 semanas</strong> (estimado). Corte parcial: <strong>~4 días</strong> tras la fecha de corte</td><td>Media (no hay nota de prensa con fecha del mes cerrado)</td></tr>
+<tr><td>TSS (cotizantes)</td><td>Mensual</td><td>— (sin conector: tss.gob.do responde 403)</td><td>Página TSS de tablas dinámicas: &quot;La fecha de publicación de este boletín es dos meses después [del] corte&quot;; boletín a jun-2026 difundido 7-sep-2026 (LinkedIn TSS)</td><td><strong>~60–70 días</strong></td><td>Media (declarado por la fuente; no medido en nuestros datos)</td></tr>
+<tr><td>DGA (comercio)</td><td>Mensual</td><td>2025-12 (archivo manual anual)</td><td>Revista de Comercio jun-2026: &quot;datos preliminares, generados al 15 de julio del 2026&quot;</td><td><strong>~15 días</strong> para preliminares DGA; el boletín ONE con datos DGA trimestrales sale ~2–3 meses después</td><td>Media; nuestro dato está atrasado porque la carga es manual</td></tr>
+<tr><td>DGII (recaudación)</td><td>Mensual</td><td>2026-09</td><td>Sep-2026 informado 9-oct-2026 (Hoy) / 10-oct-2026 (El Seis); portal DGII: informe junio mod. 15-jul, mayo 19–22-jun, julio 20–26-ago-2026</td><td><strong>~9–25 días</strong> (nota de prensa ~10 días; informe detallado ~15–25 días)</td><td>Alta</td></tr>
+</tbody></table></div>
+<p>Notas:</p>
+<ul>
+<li>La columna <code>fecha_publicacion</code> de la tabla <code>vintages</code> queda <strong>NULL</strong> en las cargas diarias</li>
+</ul>
+<p>  porque ningún conector actual entrega la fecha de publicación de la fuente; solo las ediciones</p>
+<p>  históricas del IMAE la tienen (fecha del snapshot Wayback o <code>Last-Modified</code> del CDN).</p>
+<ul>
+<li>Los valores de rezago son estimaciones a partir de pocos puntos; se refinarán con los</li>
+</ul>
+<p>  manifiestos diarios de <code>data/vintages/AAAA-MM-DD/</code> (el primer día en que cambia el SHA-256 de</p>
+<p>  un archivo es su fecha efectiva de publicación, con resolución de un día).</p>
+<p>Fuentes:</p>
+<ul>
+<li>https://www.bancentral.gov.do/a/d/6671-economia-dominicana-registra-crecimiento-interanual-promedio-de-45–en-eneroagosto-de-2026 ; https://www.secmca.org/imae-de-republica-dominicana-57/</li>
+<li>https://bancentral.gov.do/a/d/6653-bcrd-informa-que-la-variacion-del-ipc-en-agosto-2026-fue-de-038-</li>
+<li>https://cdn.bancentral.gov.do/documents/politica-monetaria/documents/Calendario_reuniones_PM-2026.pdf</li>
+<li>https://tss.gob.do/estadisticas/tablas-dinamicas/ ; https://es.linkedin.com/posts/tesoreria-de-la-seguridad-social_bolet%C3%ADn-estad%C3%ADstico-tss-activity-7502796101754789888-t0RR</li>
+<li>https://www.aduanas.gob.do/media/l5siaeeq/revista-de-comercio-junio-2026.pdf ; https://www.one.gob.do/publicaciones/2026/</li>
+<li>https://hoy.com.do/economia/cuanto-recaudo-dgii-septiembre-2026_1105052.html ; https://elseis.do/noticias/dgii-recauda-rd-79-290-5-millones-en-septiembre-y-supera-la-meta ; https://www.dgii.gov.do/estadisticas/informeRecaudacionMensual/Paginas/default.aspx</li>
+<li>Wayback CDX: https://web.archive.org/cdx/search/cdx?url=cdn.bancentral.gov.do/documents/estadisticas/sector-real/documents/imae&amp;matchType=prefix</li>
+</ul>
+  <p class="nota">El calendario de rezagos se elaboró el 25-oct-2026 y no se ha reestimado. Lo que sí es nuevo es la incorporación, el 26-nov-2026, de los datos de IMAE y remesas de octubre de 2026 en la base pública y en la señal.</p>
+  <p><a href="docs/calendario_publicacion.md">Calendario en Markdown</a></p>
+</section>
+
+<section id="descargas" class="panel">
+  <h2>Descargas</h2>
+  <p>Archivos regenerados el 26-nov-2026, tras incorporar el IMAE y las remesas de octubre. La base DuckDB agregada se descarga desde el release de GitHub, no desde esta página.</p>
+  <div class="descargas">
+    <a href="https://github.com/saul1834/observatorio-ciclo-rd-datos/releases/tag/datos-diarios">Release datos-diarios (escudo.duckdb, solo agregados)</a>
+    <a href="descargas/observatorio_nota_ejecutiva.pdf">Nota ejecutiva (PDF)</a>
+    <a href="descargas/observatorio_metodologia.pdf">Metodología (PDF)</a>
+    <a href="descargas/observatorio_ciclo_rd_datos_y_modelos.xlsx">Datos y modelos (Excel)</a>
+    <a href="descargas/series_clave_mensual.csv">Series clave mensuales (CSV)</a>
+    <a href="descargas/observatorio_ciclo_rd_csv.zip">Paquete CSV (ZIP)</a>
+    <a href="descargas/observatorio_codigo_julia.zip">Código Julia (ZIP)</a>
+    <a href="descargas/observatorio_codigo_python.zip">Código Python (ZIP)</a>
+    <a href="data/indicadores.json">Indicadores de esta edición (JSON)</a>
+    <a href="data/2026-10__2026-11-26T190535.toml">Ficha de señal octubre 2026 (TOML)</a>
+    <a href="https://github.com/saul1834/observatorio-ciclo-rd-datos">Repositorio en GitHub</a>
+  </div>
+</section>
+
+<section id="acerca" class="panel">
+  <h2>Acerca de</h2>
+  <p>El Observatorio del Ciclo Económico Dominicano reúne series oficiales agregadas y un diagnóstico reproducible del régimen del IMAE. Es un proyecto independiente, sin fines de lucro, y no constituye posición oficial de ninguna institución.</p>
+  <p>Las cifras provienen de las fuentes oficiales citadas en cada tarjeta. Cualquier error de procesamiento es del proyecto, no de las fuentes. Solo se publican datos agregados: no hay series por entidad financiera.</p>
+  <p>Este sitio es estático y se aloja en GitHub Pages (plan gratuito y permanente para repositorios públicos). Sustituye al despliegue anterior en Railway, cuya prueba expiró. La actualización diaria de la base sigue publicándose en el release <a href="https://github.com/saul1834/observatorio-ciclo-rd-datos/releases/tag/datos-diarios">datos-diarios</a>. Cuando hay un mes nuevo de la señal, se regenera este sitio con el script documentado en las notas de redeploy.</p>
+  <p>No es asesoría financiera ni una promesa de rendimiento.</p>
+</section>
+
+<footer>
+  <div class="credito">Creado y administrado por el economista Saury de León, con apoyo de inteligencia artificial. Proyecto sin fines de lucro.</div>
+  Datos de fuentes abiertas: BCRD y otras instituciones citadas en cada sección y en el calendario de rezagos. Hosting: GitHub Pages, repositorio <a href="https://github.com/saul1834/observatorio-ciclo-rd-datos">saul1834/observatorio-ciclo-rd-datos</a>.
+</footer>
+</div>
+<script>
+(function(){
+  const buttons = document.querySelectorAll('nav.tabs button');
+  const panels = document.querySelectorAll('.panel');
+  function show(id){
+    panels.forEach(p => p.classList.toggle('active', p.id === id));
+    buttons.forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+  }
+  buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+  const initial = (location.hash || '#diagnostico').slice(1);
+  if (document.getElementById(initial)) show(initial);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{
+  "zona_horaria": "America/Santo_Domingo (UTC-4)",
+  "fecha_generacion_sitio": "2026-11-26T19:27:29",
+  "n_series_agregadas": 1061,
+  "senal": {
+    "mes_economico": "2026-10",
+    "fecha_hora_calculo": "2026-11-26T19:05:35.901",
+    "version_modelo": "obs-1.0.0",
+    "estado": "preliminar",
+    "evento_A_probabilidad_filtrada": 0.000876324030776028,
+    "evento_A_probabilidad_pct_2dec": 0.09,
+    "markov_prob_recesion_filtrada": 0.000830538399756,
+    "markov_prob_pct_2dec": 0.08,
+    "imae_crecimiento_3m3m": -0.1431024413125925,
+    "etiqueta_evento_A": "Probabilidad estimada de régimen contractivo del IMAE; diagnóstico del último período; no equivale a riesgo de recesión a 12 meses",
+    "modelo": "MSIH(2)-AR(2) IMAE 3m/3m",
+    "sha256_ficha": "afdc94cffb299fc211caf78d6b67cf9c6d80fee0ae8f774fe249acce0263fabc"
+  },
+  "indicadores": {
+    "imae_var_interanual": {
+      "valor": 5.440246766682293,
+      "fecha": "2026-10-01",
+      "fuente": "https://cdn.bancentral.gov.do/documents/estadisticas/sector-real/documents/imae_2018.xlsx"
+    },
+    "remesas_usd_mill": {
+      "valor": 1108.583567819998,
+      "fecha": "2026-10-01",
+      "fuente": "https://cdn.bancentral.gov.do/documents/estadisticas/sector-externo/documents/Remesas_6.xlsx",
+      "yoy_pct": 14.805354496227597
+    },
+    "ipc_var_interanual": {
+      "valor": 5.14309740631787,
+      "fecha": "2026-10-01",
+      "fuente": "https://cdn.bancentral.gov.do/documents/estadisticas/precios/documents/ipc_base_2019-2020.xls"
+    },
+    "tpm": {
+      "valor": 5.5,
+      "fecha": "2026-11-01",
+      "fuente": "https://cdn.bancentral.gov.do/documents/estadisticas/sector-monetario-y-financiero/documents/Serie_TPM.xlsx"
+    },
+    "reservas_brutas_usd_mill": {
+      "valor": 15047.1674,
+      "fecha": "2026-10-01",
+      "fuente": "https://cdn.bancentral.gov.do/documents/estadisticas/sector-externo/documents/reservas_internacionales.xlsx"
+    },
+    "reservas_netas_usd_mill": {
+      "valor": 15038.9092,
+      "fecha": "2026-10-01",
+      "fuente": "https://cdn.bancentral.gov.do/documents/estadisticas/sector-externo/documents/reservas_internacionales.xlsx"
+    },
+    "tc_usd_dop_venta": {
+      "valor": 60.5286,
+      "fecha": "2026-11-24",
+      "fuente": "https://cdn.bancentral.gov.do/documents/estadisticas/mercado-cambiario/documents/TASA_DOLAR_REFERENCIA_MC.xlsx",
+      "var_30d_pct": -0.3390165391992994
+    },
+    "turistas_no_residentes": {
+      "valor": 627015.0,
+      "fecha": "2026-10-01",
+      "fuente": "https://cdn.bancentral.gov.do/documents/estadisticas/sector-turismo/documents/lleg_total.xls"
+    }
+  }
+}

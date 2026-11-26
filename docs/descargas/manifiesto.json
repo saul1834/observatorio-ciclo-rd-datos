@@ -1,0 +1,74 @@
+[
+ {
+  "n": "observatorio_nota_ejecutiva.pdf",
+  "tipo": "PDF",
+  "desc": "Nota ejecutiva: qué significa la señal, qué cambió y qué no permite concluir",
+  "url": "/descargas/observatorio_nota_ejecutiva.pdf",
+  "kb": 118,
+  "f": "26/11/2026 19:06"
+ },
+ {
+  "n": "observatorio_metodologia.pdf",
+  "tipo": "PDF",
+  "desc": "Documento metodológico: datos, ecuaciones, identificación de estados, validación y limitaciones",
+  "url": "/descargas/observatorio_metodologia.pdf",
+  "kb": 167,
+  "f": "26/11/2026 19:06"
+ },
+ {
+  "n": "observatorio_nota_ejecutiva.md",
+  "tipo": "Markdown",
+  "desc": "Nota ejecutiva (texto fuente, versionable)",
+  "url": "/descargas/observatorio_nota_ejecutiva.md",
+  "kb": 3,
+  "f": "26/11/2026 19:06"
+ },
+ {
+  "n": "observatorio_metodologia_observatorio.md",
+  "tipo": "Markdown",
+  "desc": "Metodología completa (texto fuente, versionable)",
+  "url": "/descargas/observatorio_metodologia_observatorio.md",
+  "kb": 7,
+  "f": "26/11/2026 19:06"
+ },
+ {
+  "n": "observatorio_ciclo_rd_datos_y_modelos.xlsx",
+  "tipo": "Excel",
+  "desc": "Series mensuales clave, fuentes y resultados de los modelos",
+  "url": "/descargas/observatorio_ciclo_rd_datos_y_modelos.xlsx",
+  "kb": 364,
+  "f": "26/11/2026 19:06"
+ },
+ {
+  "n": "series_clave_mensual.csv",
+  "tipo": "CSV",
+  "desc": "Series clave en formato largo con fuente",
+  "url": "/descargas/series_clave_mensual.csv",
+  "kb": 723,
+  "f": "26/11/2026 19:06"
+ },
+ {
+  "n": "observatorio_ciclo_rd_csv.zip",
+  "tipo": "CSV (zip)",
+  "desc": "Series y resultados de modelos en CSV",
+  "url": "/descargas/observatorio_ciclo_rd_csv.zip",
+  "kb": 160,
+  "f": "26/11/2026 19:06"
+ },
+ {
+  "n": "observatorio_codigo_julia.zip",
+  "tipo": "Código Julia",
+  "desc": "Markov-switching, cronología, seudotiempo real, QPM, nowcast ML, Diebold-Yilmaz, traspaso, clima",
+  "url": "/descargas/observatorio_codigo_julia.zip",
+  "kb": 75,
+  "f": "26/11/2026 19:06"
+ },
+ {
+  "n": "observatorio_codigo_python.zip",
+  "tipo": "Código Python",
+  "desc": "Port Python + notebook: Markov de Hamilton y traspaso",
+  "url": "/descargas/observatorio_codigo_python.zip",
+  "kb": 54,
+  "f": "26/11/2026 19:06"
+ }
+]
