@@ -32,3 +32,7 @@ Las señales publicadas no se sobrescriben en silencio. Cada entrada indica qué
 ## Actualización automática — 2026-11-26
 - Datos nuevos (series: último mes): imae_indice:2026-09-01->2026-10-01 imae_sa:2026-09-01->2026-10-01 remesas_usd_mill:2026-09-01->2026-10-01.
 - Señal re-estimada: mes 2026-10 | P(contractivo) ficha 0.09% | sitio 0.08% (IMAE 3m/3m -0.14%, 2026-10). Ficha append-only en `src/observatorio/senales/`.
+
+## Actualización automática — 2026-11-27
+- Datos nuevos (series: último mes): filas adicionales en el snapshot oficial, sin mes nuevo en las series de señal.
+- Señal vigente sin re-estimación (no hubo mes nuevo en IMAE, IPC, SIPEN, importaciones o DIGEPRES): mes 2026-10 | P(contractivo) ficha 0.09% | sitio 0.08% (IMAE 3m/3m -0.14%, 2026-10).
