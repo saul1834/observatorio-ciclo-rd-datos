@@ -1,6 +1,6 @@
 {
   "zona_horaria": "America/Santo_Domingo (UTC-4)",
-  "fecha_generacion_sitio": "2026-11-27T19:06:15",
+  "fecha_generacion_sitio": "2026-11-28T18:55:39",
   "n_series_agregadas": 1061,
   "senal": {
     "mes_economico": "2026-10",
@@ -49,10 +49,10 @@
       "fuente": "https://cdn.bancentral.gov.do/documents/estadisticas/sector-externo/documents/reservas_internacionales.xlsx"
     },
     "tc_usd_dop_venta": {
-      "valor": 60.7912,
-      "fecha": "2026-11-25",
+      "valor": 61.1019,
+      "fecha": "2026-11-27",
       "fuente": "https://cdn.bancentral.gov.do/documents/estadisticas/mercado-cambiario/documents/TASA_DOLAR_REFERENCIA_MC.xlsx",
-      "var_30d_pct": 0.860424139658833
+      "var_30d_pct": 0.39845939986262735
     },
     "turistas_no_residentes": {
       "valor": 627015.0,
