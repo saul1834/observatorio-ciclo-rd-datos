@@ -48,3 +48,7 @@ Las señales publicadas no se sobrescriben en silencio. Cada entrada indica qué
 ## Actualización automática — 2026-12-01
 - Datos nuevos (series: último mes): reservas_brutas_usd_mill:2026-10-01->2026-11-01 tpm:2026-11-01->2026-12-01.
 - Señal vigente sin re-estimación (no hubo mes nuevo en IMAE, IPC, SIPEN, importaciones o DIGEPRES): mes 2026-10 | P(contractivo) ficha 0.09% | sitio 0.08% (IMAE 3m/3m -0.14%, 2026-10).
+
+## Actualización automática — 2026-12-02
+- Datos nuevos (series: último mes): filas adicionales en el snapshot oficial, sin mes nuevo en las series de señal.
+- Señal vigente sin re-estimación (no hubo mes nuevo en IMAE, IPC, SIPEN, importaciones o DIGEPRES): mes 2026-10 | P(contractivo) ficha 0.09% | sitio 0.08% (IMAE 3m/3m -0.14%, 2026-10).
